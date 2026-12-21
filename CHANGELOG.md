@@ -12,6 +12,18 @@ This project follows [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PA
 
 ---
 
+## [2.2.0] — 2026-12-21
+
+**Patch log:** [`docs/patches/v2.2.0-rebrand-to-switchbox.md`](./docs/patches/v2.2.0-rebrand-to-switchbox.md) · **Git tag:** `v2.2.0`
+
+### Changed
+- **Full Rebrand to Switchbox (`ghostarun/switchbox`):** Renamed binary (`Switchbox.exe`), launcher (`Run-Switchbox.bat`), project (`src/Switchbox/Switchbox.csproj`), tests (`tests/Switchbox.Tests`), UI branding, GitHub repository (`ghostarun/switchbox`), and Desktop shortcut (`Switchbox.lnk`). Automatically copies legacy `%LOCALAPPDATA%\CreepyVault\vault.bin` to `%LOCALAPPDATA%\Switchbox\vault.bin` on first launch with zero data loss.
+
+### Verification
+- `.\scripts\build-release.ps1`: **`22/22` PASS**, `0` warnings, `0` network references, `release/Switchbox.exe` (`629.7 KB`), `release/Switchbox-v2.2.0-win-x64-portable.zip` (`451.2 KB`), `release/SHA256SUMS.txt`.
+
+---
+
 ## [2.1.0] — 2026-12-18
 
 **Patch log:** [`docs/patches/v2.1.0-opus-wpf-redesign.md`](./docs/patches/v2.1.0-opus-wpf-redesign.md) · **Git tag:** `v2.1.0`

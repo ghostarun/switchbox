@@ -1,2 +1,2 @@
-a8741255c6df4c8e2e20c982627e0d7768ef022a5100b00dd9fb80efadb3b71f  CreepyVault.exe
-042398b6253ba8689fbc1b7d097f621248c0586db98b990eae25db8c71f1b928  CreepyVault-v2.1.0-win-x64-portable.zip
+01d8feddb04599f6943288bb5b6835af1d2667d1e9dbe7035c9eef092d9b940a  Switchbox.exe
+8b2646c9446b4ecd7b1aca1892c8f524c0f28c6c2660b0a85695439ab7d52f5e  Switchbox-v2.2.0-win-x64-portable.zip
