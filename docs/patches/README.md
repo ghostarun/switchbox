@@ -6,6 +6,7 @@ This directory stores detailed per-version engineering patch logs for every **Cr
 
 | Version | Date | Scope | Git Tag | Patch Log |
 | :---: | :---: | :--- | :---: | :--- |
+| **v2.3.1** | 2026-12-21 | Fix `SecureClipboard` Win32 HWND Ownership & Post-Copy `CF_UNICODETEXT` Verification | `v2.3.1` | [v2.3.1-clipboard-hwnd-ownership-fix.md](./v2.3.1-clipboard-hwnd-ownership-fix.md) |
 | **v2.3.0** | 2026-12-21 | Per-Account Battle.net Passkey (Windows Hello) Auto-Click Support | `v2.3.0` | [v2.3.0-bnet-passkey-support.md](./v2.3.0-bnet-passkey-support.md) |
 | **v2.2.0** | 2026-12-21 | Full Rebrand to Switchbox (`ghostarun/switchbox`, `Switchbox.exe`, Seamless Vault Auto-Migration) | `v2.2.0` | [v2.2.0-rebrand-to-switchbox.md](./v2.2.0-rebrand-to-switchbox.md) |
 | **v2.1.0** | 2026-12-18 | Full 2027 Pure-WPF UI Redesign by Opus 5.5 (Zero WinForms, Dimmed Overlays, 12-Dot PIN, 4px Scrollbars) | `v2.1.0` | [v2.1.0-opus-wpf-redesign.md](./v2.1.0-opus-wpf-redesign.md) |

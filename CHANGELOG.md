@@ -12,6 +12,18 @@ This project follows [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PA
 
 ---
 
+## [2.3.1] — 2026-12-21
+
+**Patch log:** [`docs/patches/v2.3.1-clipboard-hwnd-ownership-fix.md`](./docs/patches/v2.3.1-clipboard-hwnd-ownership-fix.md) · **Git tag:** `v2.3.1`
+
+### Fixed
+- **Clipboard Copy Reliability (`SecureClipboard`):** Bound `OpenClipboard(hwnd)` to `MainWindow`'s actual HWND instead of `IntPtr.Zero`, checked `EmptyClipboard()` return value, expanded retry window to `450ms`, and added post-`CloseClipboard()` `IsClipboardFormatAvailable(CF_UNICODETEXT)` verification so Switchbox never reports "copied" unless Windows actually committed the text.
+
+### Verification
+- `.\scripts\build-release.ps1`: **`23/23` PASS**, `0` warnings, `0` network references, `release/Switchbox.exe` (`631.7 KB`), `release/Switchbox-v2.3.1-win-x64-portable.zip` (`451.7 KB`), `release/SHA256SUMS.txt`.
+
+---
+
 ## [2.3.0] — 2026-12-21
 
 **Patch log:** [`docs/patches/v2.3.0-bnet-passkey-support.md`](./docs/patches/v2.3.0-bnet-passkey-support.md) · **Git tag:** `v2.3.0`
