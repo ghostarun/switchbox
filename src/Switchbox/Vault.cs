@@ -39,6 +39,7 @@ internal sealed class AccountRecord : IDisposable
     public string Handle { get; set; } = string.Empty;
     public string Login { get; set; } = string.Empty;
     public string Notes { get; set; } = string.Empty;
+    public bool UsePasskey { get; set; }
     private byte[] _passwordUtf8 = Array.Empty<byte>();
 
     public ReadOnlySpan<byte> PasswordUtf8 => _passwordUtf8;
@@ -366,7 +367,8 @@ internal static class VaultStore
                 Label = acc.Label,
                 Handle = acc.Handle,
                 Login = acc.Login,
-                Notes = acc.Notes
+                Notes = acc.Notes,
+                UsePasskey = acc.UsePasskey
             };
             copy.SetPasswordUtf8(acc.PasswordUtf8);
             exportSession.Accounts.Add(copy);
@@ -398,6 +400,7 @@ internal static class VaultStore
                 existing.Label = src.Label;
                 existing.Handle = src.Handle;
                 existing.Notes = src.Notes;
+                existing.UsePasskey = src.UsePasskey;
                 if (src.HasPassword) existing.SetPasswordUtf8(src.PasswordUtf8);
             }
             else
@@ -408,7 +411,8 @@ internal static class VaultStore
                     Label = src.Label,
                     Handle = src.Handle,
                     Login = src.Login,
-                    Notes = src.Notes
+                    Notes = src.Notes,
+                    UsePasskey = src.UsePasskey
                 };
                 copy.SetPasswordUtf8(src.PasswordUtf8);
                 target.Accounts.Add(copy);
@@ -460,6 +464,7 @@ internal static class VaultStore
                 w.WriteString("login", acc.Login);
                 w.WriteBase64String("pwB64", acc.PasswordUtf8);
                 w.WriteString("notes", acc.Notes);
+                w.WriteBoolean("usePasskey", acc.UsePasskey);
                 w.WriteEndObject();
             }
             w.WriteEndArray();
@@ -542,6 +547,7 @@ internal static class VaultStore
                     finally { CryptographicOperations.ZeroMemory(rawPw); }
                 }
                 else if (reader.ValueTextEquals("notes"u8)) { reader.Read(); acc.Notes = reader.GetString() ?? string.Empty; }
+                else if (reader.ValueTextEquals("usePasskey"u8)) { reader.Read(); acc.UsePasskey = reader.GetBoolean(); }
                 else { reader.Read(); reader.Skip(); }
             }
             accounts.Add(acc);

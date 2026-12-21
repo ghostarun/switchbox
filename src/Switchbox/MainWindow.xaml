@@ -92,6 +92,13 @@
                                                Margin="5,0,0,0" MaxWidth="170" TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
                             </Border>
+                            <Border Style="{StaticResource Chip}" Margin="0,0,6,4" Background="{StaticResource SafeSoftBrush}"
+                                    BorderBrush="{StaticResource SafeLineBrush}" Visibility="{Binding UsePasskey, Converter={StaticResource BoolVis}}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource T.Icon}" Text="&#xE8D7;" FontSize="10" Foreground="{StaticResource SafeBrush}"/>
+                                    <TextBlock Text="Passkey" FontSize="11" Foreground="{StaticResource SafeBrush}" Margin="5,0,0,0"/>
+                                </StackPanel>
+                            </Border>
                             <Border Style="{StaticResource Chip}" Margin="0,0,6,4" Background="{StaticResource AmberSoftBrush}"
                                     BorderBrush="{StaticResource AmberLineBrush}" Visibility="{Binding NoPassword, Converter={StaticResource BoolVis}}">
                                 <TextBlock Text="No password" FontSize="11" Foreground="{StaticResource AmberBrush}"/>
@@ -568,6 +575,18 @@
                                 <Button x:Name="EditorRevealBtn" Style="{StaticResource Btn.Icon}" local:Ui.Icon="&#xE890;" HorizontalAlignment="Right"
                                         Margin="0,0,4,0" Width="30" Height="30" ToolTip="Show password" Click="EditorReveal_Click"/>
                             </Grid>
+
+                            <Border x:Name="EditorPasskeyRow" Margin="0,14,0,0" CornerRadius="10" Padding="12,10"
+                                    Background="{StaticResource Surface1Brush}" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="1">
+                                <DockPanel>
+                                    <CheckBox x:Name="EditorUsePasskey" DockPanel.Dock="Right" Style="{StaticResource Switch}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Use Passkey (Windows Hello)" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                                        <TextBlock Text="Clicks 'Use passkey' on Battle.net so you finish with PIN / Face ID — password optional"
+                                                   FontSize="11" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
 
                             <TextBlock Style="{StaticResource T.Label}" Margin="1,14,0,7">
                                 <Run Text="Notes / rank"/><Run Text="  optional" Foreground="{StaticResource TextFaintBrush}" FontWeight="Normal"/>

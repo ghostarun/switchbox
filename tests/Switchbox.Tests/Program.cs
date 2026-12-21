@@ -37,6 +37,7 @@ internal static class TestRunner
         Run("Battle.net log snapshot ignores closing previous log and detects new log", TestBattleNetLogSnapshotIgnoresClosingPreviousLog);
         Run("Battle.net 4-account sequential swap log state machine", TestBattleNetFourCycleSequentialSwitches);
         Run("VaultSettings persists AutoSubmitBattleNetLogin toggle", TestVaultSettingsAutoSubmitPersistence);
+        Run("AccountRecord UsePasskey persists across vault save and portable backup", TestAccountUsePasskeyPersistence);
         Run("Portable .cvbak backup exports DPAPI vault and merges cleanly on another PC", TestPortableBackupExportAndImportMerge);
         Run("RiotClientInstalls.json parser resolves custom drive install path", TestRiotInstallsParser);
         Run("SecureClipboard sets anti-history flags and sequence-checked wipe", TestSecureClipboard);
@@ -591,6 +592,47 @@ internal static class TestRunner
             {
                 VaultStore.MergeAccounts(target, imported2);
                 Assert(target.Accounts.Count == 2, "Duplicate accounts created on re-import.");
+            }
+        }
+        finally
+        {
+            Directory.Delete(dir, recursive: true);
+        }
+    }
+
+    private static void TestAccountUsePasskeyPersistence()
+    {
+        string dir = MakeTempDir();
+        try
+        {
+            string vaultPath = Path.Combine(dir, "vault.bin");
+            string backupPath = Path.Combine(dir, "passkey.cvbak");
+            using (var session = new VaultSession { Mode = UnlockMode.WindowsDpapi })
+            {
+                session.Accounts.Add(new AccountRecord
+                {
+                    Platform = AccountPlatform.BattleNet,
+                    Label = "MainPasskey",
+                    Handle = "ghostarun#1234",
+                    Login = "main@example.com",
+                    UsePasskey = true
+                });
+                VaultStore.Save(vaultPath, session);
+                VaultStore.ExportPortableBackup(backupPath, session, "PasskeyBackup!2026"u8);
+            }
+
+            using (var loaded = VaultStore.Load(vaultPath, ReadOnlySpan<byte>.Empty))
+            {
+                Assert(loaded.Accounts.Count == 1, "Expected 1 account after vault reload.");
+                Assert(loaded.Accounts[0].UsePasskey, "UsePasskey did not persist in vault.bin.");
+                Assert(!loaded.Accounts[0].HasPassword, "Passkey account should not require a password.");
+            }
+
+            using var target = new VaultSession { Mode = UnlockMode.WindowsDpapi };
+            using (var imported = VaultStore.ImportPortableBackup(backupPath, "PasskeyBackup!2026"u8))
+            {
+                VaultStore.MergeAccounts(target, imported);
+                Assert(target.Accounts.Count == 1 && target.Accounts[0].UsePasskey, "UsePasskey did not persist through portable .cvbak backup.");
             }
         }
         finally

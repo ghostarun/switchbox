@@ -28,12 +28,15 @@ internal static class BattleNetAutoLogin
         IReadOnlySet<string> preExistingLogs,
         Func<IntPtr, bool> bringToFrontOnUiThread,
         Action<string> reportStatus,
-        CancellationToken ct)
+        CancellationToken ct,
+        bool usePasskey = false)
     {
         try
         {
-            if (string.IsNullOrWhiteSpace(loginEmail) || passwordUtf8Owned.Length == 0)
-                return new SwitchResult(false, "Account needs both login and password saved for auto-login.");
+            if (string.IsNullOrWhiteSpace(loginEmail))
+                return new SwitchResult(false, "Account needs a login email saved for Battle.net auto-login.");
+            if (!usePasskey && passwordUtf8Owned.Length == 0)
+                return new SwitchResult(false, "Account needs a password saved (or enable Use Passkey) for Battle.net auto-login.");
 
             return await CompleteLoginCoreAsync(
                 accountLabel,
@@ -43,7 +46,8 @@ internal static class BattleNetAutoLogin
                 preExistingLogs,
                 bringToFrontOnUiThread,
                 reportStatus,
-                ct);
+                ct,
+                usePasskey);
         }
         finally
         {
@@ -59,7 +63,8 @@ internal static class BattleNetAutoLogin
         IReadOnlySet<string> preExistingLogs,
         Func<IntPtr, bool> bringToFrontOnUiThread,
         Action<string> reportStatus,
-        CancellationToken ct)
+        CancellationToken ct,
+        bool usePasskey)
     {
         string logsDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -205,7 +210,18 @@ internal static class BattleNetAutoLogin
         if (LauncherGuard.FindActiveGameProcess() is { } activeGame)
             return new SwitchResult(false, $"Aborted: {activeGame} started.");
 
-        // Step 3: Copy password to Win+V-hidden clipboard -> click Password box -> Ctrl+A -> Ctrl+V -> Enter -> wipe
+        // Step 3a: Passkey flow -> click "Use passkey" button (50% W, 83.8% H on 388x643 window) and hand off to Windows Hello
+        if (usePasskey)
+        {
+            reportStatus($"Clicking 'Use passkey' for {accountLabel}...");
+            if (!IsBattleNetLoginForeground(loginHwnd))
+                return new SwitchResult(false, "Focus left Battle.net Login — aborted passkey click.");
+
+            ClickClientPoint(loginHwnd, 0.50, 0.838);
+            return new SwitchResult(true, $"Clicked 'Use passkey' for {accountLabel} — complete Windows Hello / Passkey prompt.");
+        }
+
+        // Step 3b: Password flow -> copy password to Win+V-hidden clipboard -> click Password box -> Ctrl+A -> Ctrl+V -> Enter -> wipe
         reportStatus($"Signing in to {accountLabel}...");
         if (!clipboard.CopySecretUtf8(passwordUtf8))
             return new SwitchResult(false, "Could not open clipboard for password.");

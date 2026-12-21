@@ -682,6 +682,7 @@ internal partial class MainWindow : Window
         EditorHandle.Text = acc?.Handle ?? string.Empty;
         EditorLogin.Text = acc?.Login ?? string.Empty;
         EditorNotes.Text = acc?.Notes ?? string.Empty;
+        EditorUsePasskey.IsChecked = acc?.Platform == AccountPlatform.BattleNet && acc.UsePasskey;
         EditorPasswordBox.Clear();
         EditorPasswordPlain.Clear();
         SetPasswordReveal(false);
@@ -707,6 +708,8 @@ internal partial class MainWindow : Window
         Ui.SetPlaceholder(EditorHandle, riot ? "name#TAG" : "name#1234");
         EditorLoginLabel.Text = riot ? "Riot username" : "Login email";
         Ui.SetPlaceholder(EditorLogin, riot ? "riot_username" : "email@example.com");
+        EditorPasskeyRow.Visibility = riot ? Visibility.Collapsed : Visibility.Visible;
+        if (riot) EditorUsePasskey.IsChecked = false;
     }
 
     private void EditorReveal_Click(object sender, RoutedEventArgs e)
@@ -767,6 +770,7 @@ internal partial class MainWindow : Window
         string label;
         try
         {
+            bool usePasskey = platform == AccountPlatform.BattleNet && EditorUsePasskey.IsChecked == true;
             if (_editing is null)
             {
                 var acc = new AccountRecord
@@ -775,7 +779,8 @@ internal partial class MainWindow : Window
                     Label = EditorLabel.Text.Trim(),
                     Handle = EditorHandle.Text.Trim(),
                     Login = EditorLogin.Text.Trim(),
-                    Notes = EditorNotes.Text.Trim()
+                    Notes = EditorNotes.Text.Trim(),
+                    UsePasskey = usePasskey
                 };
                 acc.SetPasswordUtf8(pw);
                 session.Accounts.Add(acc);
@@ -789,6 +794,7 @@ internal partial class MainWindow : Window
                 acc.Handle = EditorHandle.Text.Trim();
                 acc.Login = EditorLogin.Text.Trim();
                 acc.Notes = EditorNotes.Text.Trim();
+                acc.UsePasskey = usePasskey;
                 if (pw.Length > 0) acc.SetPasswordUtf8(pw);
                 label = acc.Label;
             }
@@ -1180,11 +1186,12 @@ internal partial class MainWindow : Window
 
         bool runBnetAutoLogin = acc.Platform == AccountPlatform.BattleNet &&
                                 _session.Settings.AutoSubmitBattleNetLogin &&
-                                !string.IsNullOrWhiteSpace(acc.Login) && acc.HasPassword;
+                                !string.IsNullOrWhiteSpace(acc.Login) && (acc.HasPassword || acc.UsePasskey);
         bool runRiotUia = acc.Platform == AccountPlatform.Riot &&
                           !string.IsNullOrWhiteSpace(acc.Login) && acc.HasPassword;
+        bool usePasskey = acc.Platform == AccountPlatform.BattleNet && acc.UsePasskey;
 
-        byte[] pwSnapshot = (runBnetAutoLogin || runRiotUia) ? acc.PasswordUtf8.ToArray() : Array.Empty<byte>();
+        byte[] pwSnapshot = ((runBnetAutoLogin && !usePasskey) || runRiotUia) ? acc.PasswordUtf8.ToArray() : Array.Empty<byte>();
         string accLabel = acc.Label;
         string accLogin = acc.Login;
         var settings = _session.Settings;
@@ -1224,7 +1231,7 @@ internal partial class MainWindow : Window
                     accLabel, accLogin, pwSnapshot, _clipboard, preLogs,
                     hwnd => Dispatcher.Invoke(() => BattleNetAutoLogin.BringWindowToFront(hwnd)),
                     msg => Dispatcher.BeginInvoke(() => { TouchActivity(); PaintStatus(msg, Tone.Live); }),
-                    ct), ct);
+                    ct, usePasskey: usePasskey), ct);
                 SetStatus(loginRes.Message, isWarning: !loginRes.Ok);
             }
             else if (runRiotUia)
@@ -1536,6 +1543,7 @@ internal sealed class AccountCardVm
         Notes = account.Notes;
         IsBnet = account.Platform == AccountPlatform.BattleNet;
         HasPassword = account.HasPassword;
+        UsePasskey = IsBnet && account.UsePasskey;
         CanAct = canAct;
         IsSwitching = isSwitching;
         CanCopyLogin = canAct && !string.IsNullOrWhiteSpace(account.Login);
@@ -1544,7 +1552,9 @@ internal sealed class AccountCardVm
         CopyLoginHint = $"Copy login · auto-wipes in {clipSeconds}s";
         CopyPassHint = $"Copy password · hidden from Win+V · auto-wipes in {clipSeconds}s";
         SwitchHint = IsBnet
-            ? "Close Battle.net, reset its login session and relaunch for this account"
+            ? (UsePasskey
+                ? "Close Battle.net, submit email and click 'Use passkey' for Windows Hello"
+                : "Close Battle.net, reset its login session and relaunch for this account")
             : "Close Riot Client, relaunch and auto-fill sign-in (Esc cancels)";
     }
 
@@ -1558,7 +1568,8 @@ internal sealed class AccountCardVm
     public bool IsBnet { get; }
     public string PlatformText => IsBnet ? "BATTLE.NET" : "RIOT";
     public bool HasPassword { get; }
-    public bool NoPassword => !HasPassword;
+    public bool UsePasskey { get; }
+    public bool NoPassword => !HasPassword && !UsePasskey;
     public bool CanAct { get; }
     public bool IsSwitching { get; }
     public bool CanCopyLogin { get; }
