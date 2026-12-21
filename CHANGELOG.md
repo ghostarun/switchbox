@@ -12,6 +12,20 @@ This project follows [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PA
 
 ---
 
+## [2.4.0] — 2026-12-22
+
+**Patch log:** [`docs/patches/v2.4.0-verify-offline-version-and-updater.md`](./docs/patches/v2.4.0-verify-offline-version-and-updater.md) · **Git tag:** `v2.4.0`
+
+### Added
+- **Clickable `● Safe · Offline` Verify Modal:** Opens a live runtime self-audit (0 network assemblies linked, `CVLT` AES-256-GCM vault header check, PID/path) with 1-click copyable **PowerShell live connection check** and **Windows Firewall Outbound Block** commands.
+- **In-App Version Badge:** Sidebar now displays `v2.4.0 · local vault` dynamically from the assembly version.
+- **Standalone Updater (`Update-Switchbox.bat`):** Bundled in the portable ZIP to download the latest GitHub Release from `ghostarun/switchbox` and verify its `SHA256SUMS.txt` checksum before updating `Switchbox.exe`, keeping `Switchbox.exe` itself 100% zero-network.
+
+### Verification
+- `.\scripts\build-release.ps1`: **`23/23` PASS**, `0` warnings, `0` network references, `release/Switchbox.exe` (`637.7 KB`), `release/Switchbox-v2.4.0-win-x64-portable.zip` (`455.7 KB`), `release/SHA256SUMS.txt`.
+
+---
+
 ## [2.3.1] — 2026-12-21
 
 **Patch log:** [`docs/patches/v2.3.1-clipboard-hwnd-ownership-fix.md`](./docs/patches/v2.3.1-clipboard-hwnd-ownership-fix.md) · **Git tag:** `v2.3.1`
