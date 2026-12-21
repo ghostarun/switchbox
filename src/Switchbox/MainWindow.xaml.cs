@@ -88,6 +88,7 @@ internal partial class MainWindow : Window
         var ver = Assembly.GetExecutingAssembly().GetName().Version;
         string verText = ver is null ? "dev" : $"v{ver.Major}.{ver.Minor}.{ver.Build}";
         SidebarSubtitle.Text = $"{verText} · local vault";
+        SettingsVersionText.Text = $"Switchbox {verText}";
         SetupMode_Changed(this, new RoutedEventArgs());
         PaintStatus("Ready.", Tone.Neutral);
     }
@@ -1598,6 +1599,36 @@ internal partial class MainWindow : Window
             VerifyFeedback.Text = "Copied Windows Firewall block command — paste into Admin PowerShell to apply.";
         }
         catch { VerifyFeedback.Text = "Could not copy command to clipboard."; }
+    }
+
+    private void CheckForUpdates_Click(object sender, RoutedEventArgs e)
+    {
+        TouchActivity();
+        string baseDir = AppContext.BaseDirectory;
+        string updater = Path.Combine(baseDir, "Update-Switchbox.bat");
+        if (!File.Exists(updater))
+            updater = Path.GetFullPath(Path.Combine(baseDir, "..", "scripts", "Update-Switchbox.bat"));
+
+        if (!File.Exists(updater))
+        {
+            ShowBackupResult("Update-Switchbox.bat not found next to Switchbox.exe — download the latest portable ZIP from GitHub Releases.");
+            return;
+        }
+
+        try
+        {
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = updater,
+                WorkingDirectory = Path.GetDirectoryName(updater) ?? baseDir,
+                UseShellExecute = true
+            });
+            ShowBackupResult("Launched Update-Switchbox.bat — Switchbox will restart automatically if a newer release is found.");
+        }
+        catch (Exception ex)
+        {
+            ShowBackupResult($"Could not launch updater: {ex.Message}");
+        }
     }
 }
 

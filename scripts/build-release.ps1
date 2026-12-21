@@ -44,6 +44,7 @@ if ($LASTEXITCODE -ne 0) { throw "Publish failed with exit code $LASTEXITCODE" }
 $ExeSrc = Join-Path $PublishTmp 'Switchbox.exe'
 $ExeDst = Join-Path $ReleaseDir 'Switchbox.exe'
 Copy-Item -Force $ExeSrc $ExeDst
+Copy-Item -Force (Join-Path $RepoRoot 'scripts\Update-Switchbox.bat') (Join-Path $ReleaseDir 'Update-Switchbox.bat')
 
 $ZipDst = Join-Path $ReleaseDir "Switchbox-v$Version-win-x64-portable.zip"
 if (Test-Path $ZipDst) { Remove-Item -Force $ZipDst }

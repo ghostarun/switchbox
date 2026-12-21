@@ -784,6 +784,24 @@
                                     </DockPanel>
                                 </Border>
 
+                                <!-- UPDATES -->
+                                <TextBlock Text="UPDATES" Style="{StaticResource T.Overline}" Margin="1,26,0,12"/>
+                                <Border Background="{StaticResource InsetBrush}" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="1"
+                                        CornerRadius="11" Padding="16,14">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center" Margin="0,0,14,0">
+                                            <TextBlock x:Name="SettingsVersionText" Text="Switchbox" FontSize="13"/>
+                                            <TextBlock Style="{StaticResource T.Caption}" Text="Runs the separate SHA-256-verified updater script so Switchbox.exe stays 100% offline."/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Style="{StaticResource Btn}" local:Ui.Icon="&#xE895;" Content="Check for updates"
+                                                VerticalAlignment="Center" Click="CheckForUpdates_Click"/>
+                                    </Grid>
+                                </Border>
+
                                 <TextBlock Text="VAULT FILE" Style="{StaticResource T.Overline}" Margin="1,26,0,6"/>
                                 <TextBlock x:Name="SettingsVaultPath" FontFamily="{StaticResource MonoFont}" FontSize="11.5"
                                            Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
