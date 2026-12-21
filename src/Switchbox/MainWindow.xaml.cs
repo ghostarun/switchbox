@@ -94,6 +94,7 @@ internal partial class MainWindow : Window
         try
         {
             IntPtr hwnd = new WindowInteropHelper(this).Handle;
+            _clipboard.SetOwnerWindow(hwnd);
             int dark = 1;
             DwmSetWindowAttribute(hwnd, 20, ref dark, sizeof(int));      // DWMWA_USE_IMMERSIVE_DARK_MODE
             int round = 2;

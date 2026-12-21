@@ -13,7 +13,10 @@ internal sealed class SecureClipboard
     private static readonly uint FormatCanIncludeHistory = RegisterClipboardFormat("CanIncludeInClipboardHistory");
     private static readonly uint FormatCanUploadCloud = RegisterClipboardFormat("CanUploadToCloudClipboard");
 
+    private IntPtr _ownerHwnd;
     private uint? _ownedSequenceNumber;
+
+    public void SetOwnerWindow(IntPtr hwnd) => _ownerHwnd = hwnd;
 
     public bool HasActiveSecret => _ownedSequenceNumber.HasValue && GetClipboardSequenceNumber() == _ownedSequenceNumber.Value;
 
@@ -50,12 +53,13 @@ internal sealed class SecureClipboard
             Encoding.Unicode.GetBytes(chars, utf16Bytes);
             // Trailing null terminator is already 0x00, 0x00
 
-            if (!OpenClipboardWithRetry())
+            if (!OpenClipboardWithRetry(_ownerHwnd))
                 return false;
 
             try
             {
-                EmptyClipboard();
+                if (!EmptyClipboard())
+                    return false;
                 if (!SetGlobalBytes(CfUnicodeText, utf16Bytes))
                     return false;
                 if (FormatExcludeMonitor != 0) SetGlobalDword(FormatExcludeMonitor, 1);
@@ -66,6 +70,9 @@ internal sealed class SecureClipboard
             {
                 CloseClipboard();
             }
+
+            if (!IsClipboardFormatAvailable(CfUnicodeText))
+                return false;
 
             _ownedSequenceNumber = GetClipboardSequenceNumber();
             return true;
@@ -87,7 +94,7 @@ internal sealed class SecureClipboard
             return false; // User copied something else; do not clobber it
         }
 
-        if (!OpenClipboardWithRetry())
+        if (!OpenClipboardWithRetry(_ownerHwnd))
             return false; // Keep _ownedSequenceNumber so a later retry can still wipe
 
         try
@@ -102,12 +109,12 @@ internal sealed class SecureClipboard
         }
     }
 
-    private static bool OpenClipboardWithRetry()
+    private static bool OpenClipboardWithRetry(IntPtr ownerHwnd)
     {
-        for (int i = 0; i < 6; i++)
+        for (int i = 0; i < 15; i++)
         {
-            if (OpenClipboard(IntPtr.Zero)) return true;
-            Thread.Sleep(25);
+            if (OpenClipboard(ownerHwnd)) return true;
+            Thread.Sleep(30);
         }
         return false;
     }
@@ -164,6 +171,9 @@ internal sealed class SecureClipboard
 
     [DllImport("user32.dll")]
     private static extern uint GetClipboardSequenceNumber();
+
+    [DllImport("user32.dll")]
+    private static extern bool IsClipboardFormatAvailable(uint format);
 
     [DllImport("kernel32.dll", SetLastError = true)]
     private static extern IntPtr GlobalAlloc(uint uFlags, nuint dwBytes);
