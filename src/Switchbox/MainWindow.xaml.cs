@@ -85,6 +85,9 @@ internal partial class MainWindow : Window
         };
 
         _ready = true;
+        var ver = Assembly.GetExecutingAssembly().GetName().Version;
+        string verText = ver is null ? "dev" : $"v{ver.Major}.{ver.Minor}.{ver.Build}";
+        SidebarSubtitle.Text = $"{verText} · local vault";
         SetupMode_Changed(this, new RoutedEventArgs());
         PaintStatus("Ready.", Tone.Neutral);
     }
@@ -1553,7 +1556,7 @@ internal partial class MainWindow : Window
         {
             var fi = new FileInfo(_vaultPath);
             byte[] hdr = new byte[4];
-            using (var fs = File.OpenRead(_vaultPath)) fs.Read(hdr, 0, 4);
+            using (var fs = File.OpenRead(_vaultPath)) fs.ReadExactly(hdr);
             string magic = Encoding.ASCII.GetString(hdr);
             VerifyVaultText.Text = $"✓ Vault encrypted on disk: {magic} header · AES-256-GCM · {fi.Length:N0} bytes";
         }
@@ -1564,22 +1567,24 @@ internal partial class MainWindow : Window
 
         string exePath = Environment.ProcessPath ?? Process.GetCurrentProcess().MainModule?.FileName ?? "Switchbox.exe";
         int pid = Environment.ProcessId;
-        VerifyProcessText.Text = $"PID {pid} · {exePath}";
+        var v = Assembly.GetExecutingAssembly().GetName().Version;
+        string vTag = v is null ? "dev" : $"v{v.Major}.{v.Minor}.{v.Build}";
+        VerifyProcessText.Text = $"{vTag} · PID {pid} · {exePath}";
 
-        VerifySocketCmd.Text = $"$p={pid}; Get-NetTCPConnection -OwningProcess $p -EA 0; Get-NetUDPEndpoint -OwningProcess $p -EA 0";
+        VerifyConnCmd.Text = $"$p={pid}; Get-NetTCPConnection -OwningProcess $p -EA 0; Get-NetUDPEndpoint -OwningProcess $p -EA 0";
         VerifyFirewallCmd.Text = $"New-NetFirewallRule -DisplayName \"Switchbox (Offline Block)\" -Direction Outbound -Program \"{exePath}\" -Action Block";
         VerifyFeedback.Text = string.Empty;
 
         PushModal(VerifyCard, null);
     }
 
-    private void VerifyCopySocketCmd_Click(object sender, RoutedEventArgs e)
+    private void VerifyCopyConnCmd_Click(object sender, RoutedEventArgs e)
     {
         TouchActivity();
         try
         {
-            Clipboard.SetText(VerifySocketCmd.Text);
-            VerifyFeedback.Text = "Copied PowerShell socket check command — paste into PowerShell to verify.";
+            Clipboard.SetText(VerifyConnCmd.Text);
+            VerifyFeedback.Text = "Copied PowerShell connection check command — paste into PowerShell to verify.";
         }
         catch { VerifyFeedback.Text = "Could not copy command to clipboard."; }
     }

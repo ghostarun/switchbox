@@ -303,7 +303,7 @@
                         <Image Source="{StaticResource Emblem}" Width="32" Height="32"/>
                         <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
                             <TextBlock Text="Switchbox" FontFamily="{StaticResource DisplayFont}" FontSize="15" FontWeight="SemiBold"/>
-                            <TextBlock Text="CreepyWatch · local vault" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
+                            <TextBlock x:Name="SidebarSubtitle" Text="local vault" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
                         </StackPanel>
                     </StackPanel>
 
@@ -878,14 +878,14 @@
                                 </StackPanel>
                             </Border>
 
-                            <TextBlock Text="LIVE SOCKET CHECK (POWERSHELL)" Style="{StaticResource T.Overline}" Margin="1,18,0,6"/>
+                            <TextBlock Text="LIVE CONNECTION CHECK (POWERSHELL)" Style="{StaticResource T.Overline}" Margin="1,18,0,6"/>
                             <TextBlock Style="{StaticResource T.Caption}" Text="Run in PowerShell while Switchbox is open. Empty output = 0 TCP and 0 UDP connections."/>
                             <Border Background="{StaticResource InsetBrush}" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="1"
                                     CornerRadius="9" Padding="12,9" Margin="0,8,0,0">
                                 <DockPanel>
                                     <Button DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Copy" Padding="10,4" MinHeight="26" FontSize="11.5"
-                                            Margin="10,0,0,0" VerticalAlignment="Center" Click="VerifyCopySocketCmd_Click"/>
-                                    <TextBlock x:Name="VerifySocketCmd" FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                            Margin="10,0,0,0" VerticalAlignment="Center" Click="VerifyCopyConnCmd_Click"/>
+                                    <TextBlock x:Name="VerifyConnCmd" FontFamily="{StaticResource MonoFont}" FontSize="11"
                                                Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" VerticalAlignment="Center"/>
                                 </DockPanel>
                             </Border>

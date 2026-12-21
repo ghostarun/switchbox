@@ -53,6 +53,7 @@ if (Test-Path $StageDir) { Remove-Item -Recurse -Force $StageDir }
 New-Item -ItemType Directory -Force -Path $StageDir | Out-Null
 Copy-Item -Force $ExeDst (Join-Path $StageDir 'Switchbox.exe')
 Copy-Item -Force (Join-Path $RepoRoot 'scripts\Run-Switchbox.bat') (Join-Path $StageDir 'Run-Switchbox.bat')
+Copy-Item -Force (Join-Path $RepoRoot 'scripts\Update-Switchbox.bat') (Join-Path $StageDir 'Update-Switchbox.bat')
 Copy-Item -Force (Join-Path $RepoRoot 'README.md') (Join-Path $StageDir 'README.md')
 Compress-Archive -Path (Join-Path $StageDir '*') -DestinationPath $ZipDst -Force
 
