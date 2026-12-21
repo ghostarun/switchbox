@@ -1064,8 +1064,8 @@ internal partial class MainWindow : Window
         var flowSession = _session;
         var dlg = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Import CreepyVault backup",
-            Filter = "CreepyVault Portable Backup (*.cvbak)|*.cvbak|All Files (*.*)|*.*",
+            Title = "Import Switchbox backup",
+            Filter = "Switchbox Portable Backup (*.cvbak)|*.cvbak|All Files (*.*)|*.*",
             CheckFileExists = true
         };
         if (dlg.ShowDialog(this) != true) return;
@@ -1096,9 +1096,9 @@ internal partial class MainWindow : Window
 
             var saveDlg = new Microsoft.Win32.SaveFileDialog
             {
-                Title = "Export CreepyVault backup",
-                Filter = "CreepyVault Portable Backup (*.cvbak)|*.cvbak",
-                FileName = $"CreepyVault-Backup-{DateTime.Now:yyyy-MM-dd}.cvbak",
+                Title = "Export Switchbox backup",
+                Filter = "Switchbox Portable Backup (*.cvbak)|*.cvbak",
+                FileName = $"Switchbox-Backup-{DateTime.Now:yyyy-MM-dd}.cvbak",
                 OverwritePrompt = true
             };
             if (saveDlg.ShowDialog(this) != true) return;

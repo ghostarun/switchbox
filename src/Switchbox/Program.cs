@@ -10,7 +10,7 @@ internal static class Program
     [STAThread]
     private static void Main()
     {
-        using var singleInstance = new Mutex(true, @"Local\CreepyVault_SingleInstance_v1", out bool isNew);
+        using var singleInstance = new Mutex(true, @"Local\Switchbox_SingleInstance_v1", out bool isNew);
         if (!isNew)
         {
             ActivateExistingInstance();
@@ -20,7 +20,7 @@ internal static class Program
         var app = new Application { ShutdownMode = ShutdownMode.OnMainWindowClose };
         app.Resources.MergedDictionaries.Add(new ResourceDictionary
         {
-            Source = new Uri("/CreepyVault;component/Theme.xaml", UriKind.Relative)
+            Source = new Uri("/Switchbox;component/Theme.xaml", UriKind.Relative)
         });
 
         var window = new MainWindow();
@@ -33,7 +33,7 @@ internal static class Program
         app.Run(window);
     }
 
-    /// <summary>Second launch: bring the running CreepyVault window forward instead of showing a popup.</summary>
+    /// <summary>Second launch: bring the running Switchbox window forward instead of showing a popup.</summary>
     private static void ActivateExistingInstance()
     {
         try

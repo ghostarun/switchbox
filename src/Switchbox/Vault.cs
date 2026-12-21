@@ -125,8 +125,28 @@ internal static class VaultStore
     private static readonly byte[] DpapiEntropy = "CreepyVault.DPAPI.v1"u8.ToArray();
     private static readonly byte[] HkdfInfo = "CreepyVault.CombinedKey.v1"u8.ToArray();
 
-    public static string DefaultVaultPath =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CreepyVault", "vault.bin");
+    public static string DefaultVaultPath
+    {
+        get
+        {
+            string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            string currentPath = Path.Combine(localAppData, "Switchbox", "vault.bin");
+            if (!File.Exists(currentPath))
+            {
+                string legacyPath = Path.Combine(localAppData, "CreepyVault", "vault.bin");
+                if (File.Exists(legacyPath))
+                {
+                    try
+                    {
+                        Directory.CreateDirectory(Path.GetDirectoryName(currentPath)!);
+                        File.Copy(legacyPath, currentPath, overwrite: false);
+                    }
+                    catch { /* Fallback gracefully if copy fails */ }
+                }
+            }
+            return currentPath;
+        }
+    }
 
     public static bool Exists(string path) => File.Exists(path);
 

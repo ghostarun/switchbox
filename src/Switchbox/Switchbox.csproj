@@ -5,14 +5,14 @@
     <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AssemblyName>CreepyVault</AssemblyName>
+    <AssemblyName>Switchbox</AssemblyName>
     <RootNamespace>CreepyVault</RootNamespace>
-    <ApplicationIcon>CreepyVault.ico</ApplicationIcon>
-    <Version>2.1.0</Version>
-    <AssemblyVersion>2.1.0.0</AssemblyVersion>
-    <FileVersion>2.1.0.0</FileVersion>
-    <Product>CreepyVault</Product>
-    <Company>CreepyWatch</Company>
+    <ApplicationIcon>Switchbox.ico</ApplicationIcon>
+    <Version>2.2.0</Version>
+    <AssemblyVersion>2.2.0.0</AssemblyVersion>
+    <FileVersion>2.2.0.0</FileVersion>
+    <Product>Switchbox</Product>
+    <Company>Switchbox</Company>
     <Description>Offline personal alt-account vault and safe launcher switcher for Battle.net and Riot Client.</Description>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
@@ -25,10 +25,10 @@
 
   <ItemGroup>
     <Using Include="System.IO" />
-    <InternalsVisibleTo Include="CreepyVault.Tests" />
+    <InternalsVisibleTo Include="Switchbox.Tests" />
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="CreepyVault.ico" />
+    <Resource Include="Switchbox.ico" />
   </ItemGroup>
 </Project>

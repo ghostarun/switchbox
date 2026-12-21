@@ -3,8 +3,8 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:CreepyVault"
-        Title="CreepyVault"
-        Icon="CreepyVault.ico"
+        Title="Switchbox"
+        Icon="Switchbox.ico"
         Width="980" Height="640"
         MinWidth="820" MinHeight="560"
         WindowStartupLocation="CenterScreen"
@@ -250,7 +250,7 @@
                         </Border.RenderTransform>
                         <StackPanel>
                             <Image Source="{StaticResource Emblem}" Width="64" Height="64" HorizontalAlignment="Center"/>
-                            <TextBlock Text="CreepyVault" Style="{StaticResource T.Display}" HorizontalAlignment="Center" Margin="0,14,0,0"/>
+                            <TextBlock Text="Switchbox" Style="{StaticResource T.Display}" HorizontalAlignment="Center" Margin="0,14,0,0"/>
                             <TextBlock x:Name="UnlockSubtitle" Text="Vault locked" Style="{StaticResource T.Caption}" TextAlignment="Center" Margin="0,4,0,0"/>
 
                             <Border Style="{StaticResource Chip}" HorizontalAlignment="Center" Margin="0,14,0,0" CornerRadius="11" Padding="10,3,10,4">
@@ -295,7 +295,7 @@
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                         <Image Source="{StaticResource Emblem}" Width="32" Height="32"/>
                         <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="CreepyVault" FontFamily="{StaticResource DisplayFont}" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock Text="Switchbox" FontFamily="{StaticResource DisplayFont}" FontSize="15" FontWeight="SemiBold"/>
                             <TextBlock Text="CreepyWatch · local vault" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/>
                         </StackPanel>
                     </StackPanel>

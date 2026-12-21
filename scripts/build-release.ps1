@@ -16,13 +16,13 @@ if ($games) {
 }
 
 $RepoRoot = Split-Path -Parent $PSScriptRoot
-$SrcProj = Join-Path $RepoRoot 'src\CreepyVault\CreepyVault.csproj'
+$SrcProj = Join-Path $RepoRoot 'src\Switchbox\Switchbox.csproj'
 if ([string]::IsNullOrWhiteSpace($Version)) {
   [xml]$projXml = Get-Content $SrcProj
   $Version = ($projXml.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1).Trim()
-  if ([string]::IsNullOrWhiteSpace($Version)) { throw 'Could not read <Version> from CreepyVault.csproj' }
+  if ([string]::IsNullOrWhiteSpace($Version)) { throw 'Could not read <Version> from Switchbox.csproj' }
 }
-$TestProj = Join-Path $RepoRoot 'tests\CreepyVault.Tests\CreepyVault.Tests.csproj'
+$TestProj = Join-Path $RepoRoot 'tests\Switchbox.Tests\Switchbox.Tests.csproj'
 $ReleaseDir = Join-Path $RepoRoot 'release'
 $PublishTmp = Join-Path $RepoRoot 'artifacts\publish'
 
@@ -41,18 +41,18 @@ dotnet publish $SrcProj -c Release -r win-x64 --self-contained false `
   -o $PublishTmp
 if ($LASTEXITCODE -ne 0) { throw "Publish failed with exit code $LASTEXITCODE" }
 
-$ExeSrc = Join-Path $PublishTmp 'CreepyVault.exe'
-$ExeDst = Join-Path $ReleaseDir 'CreepyVault.exe'
+$ExeSrc = Join-Path $PublishTmp 'Switchbox.exe'
+$ExeDst = Join-Path $ReleaseDir 'Switchbox.exe'
 Copy-Item -Force $ExeSrc $ExeDst
 
-$ZipDst = Join-Path $ReleaseDir "CreepyVault-v$Version-win-x64-portable.zip"
+$ZipDst = Join-Path $ReleaseDir "Switchbox-v$Version-win-x64-portable.zip"
 if (Test-Path $ZipDst) { Remove-Item -Force $ZipDst }
 
 $StageDir = Join-Path $RepoRoot 'artifacts\zip-stage'
 if (Test-Path $StageDir) { Remove-Item -Recurse -Force $StageDir }
 New-Item -ItemType Directory -Force -Path $StageDir | Out-Null
-Copy-Item -Force $ExeDst (Join-Path $StageDir 'CreepyVault.exe')
-Copy-Item -Force (Join-Path $RepoRoot 'scripts\Run-CreepyVault.bat') (Join-Path $StageDir 'Run-CreepyVault.bat')
+Copy-Item -Force $ExeDst (Join-Path $StageDir 'Switchbox.exe')
+Copy-Item -Force (Join-Path $RepoRoot 'scripts\Run-Switchbox.bat') (Join-Path $StageDir 'Run-Switchbox.bat')
 Copy-Item -Force (Join-Path $RepoRoot 'README.md') (Join-Path $StageDir 'README.md')
 Compress-Archive -Path (Join-Path $StageDir '*') -DestinationPath $ZipDst -Force
 
@@ -70,6 +70,6 @@ $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 Write-Host '[4/4] Release summary:' -ForegroundColor Green
 $exeSizeKb = [Math]::Round((Get-Item $ExeDst).Length / 1KB, 1)
 $zipSizeKb = [Math]::Round((Get-Item $ZipDst).Length / 1KB, 1)
-Write-Host ("  CreepyVault.exe : {0} KB" -f $exeSizeKb)
+Write-Host ("  Switchbox.exe   : {0} KB" -f $exeSizeKb)
 Write-Host ("  Portable ZIP    : {0} KB" -f $zipSizeKb)
 Get-Content $ShaPath | ForEach-Object { Write-Host "  SHA256          : $_" }

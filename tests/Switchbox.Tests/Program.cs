@@ -15,7 +15,7 @@ internal static class TestRunner
         if (args.Length > 0 && args[0] == "--live-bnet-stress")
             return RunLiveBattleNetStressTest();
 
-        Console.WriteLine("CreepyVault Security, Crypto & Launcher Test Suite");
+        Console.WriteLine("Switchbox Security, Crypto & Launcher Test Suite");
         Console.WriteLine("--------------------------------------------------");
 
         Run("Zero-network static source & csproj audit", TestZeroNetworkAudit);
@@ -76,7 +76,7 @@ internal static class TestRunner
     private static void TestZeroNetworkAudit()
     {
         string repoRoot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", ".."));
-        string srcDir = Path.Combine(repoRoot, "src", "CreepyVault");
+        string srcDir = Path.Combine(repoRoot, "src", "Switchbox");
         Assert(Directory.Exists(srcDir), $"Source dir not found: {srcDir}");
 
         string[] forbidden =

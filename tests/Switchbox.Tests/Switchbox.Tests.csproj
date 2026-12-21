@@ -9,6 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\CreepyVault\CreepyVault.csproj" />
+    <ProjectReference Include="..\..\src\Switchbox\Switchbox.csproj" />
   </ItemGroup>
 </Project>
