@@ -12,6 +12,18 @@ This project follows [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PA
 
 ---
 
+## [2.3.0] — 2026-12-21
+
+**Patch log:** [`docs/patches/v2.3.0-bnet-passkey-support.md`](./docs/patches/v2.3.0-bnet-passkey-support.md) · **Git tag:** `v2.3.0`
+
+### Added
+- **Battle.net Passkey (Windows Hello) Support:** Added a per-account `Use Passkey (Windows Hello)` toggle for Battle.net accounts (password optional, green `Passkey` card chip, persisted in `vault.bin` and `.cvbak` backups). On Safe Switch, Switchbox submits the email, waits for the Battle.net `LoginCredential` screen, verifies foreground + no active game, and clicks **`Use passkey`** so Windows Hello (PIN / Face ID) opens immediately.
+
+### Verification
+- `.\scripts\build-release.ps1`: **`23/23` PASS**, `0` warnings, `0` network references, `release/Switchbox.exe` (`631.2 KB`), `release/Switchbox-v2.3.0-win-x64-portable.zip` (`451.6 KB`), `release/SHA256SUMS.txt`.
+
+---
+
 ## [2.2.0] — 2026-12-21
 
 **Patch log:** [`docs/patches/v2.2.0-rebrand-to-switchbox.md`](./docs/patches/v2.2.0-rebrand-to-switchbox.md) · **Git tag:** `v2.2.0`
