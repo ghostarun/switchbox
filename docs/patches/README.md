@@ -6,6 +6,7 @@ This directory stores detailed per-version engineering patch logs for every **Cr
 
 | Version | Date | Scope | Git Tag | Patch Log |
 | :---: | :---: | :--- | :---: | :--- |
+| **v2.4.1** | 2026-12-22 | Add `Check for updates` Button in Settings (Launches External `Update-Switchbox.bat`) | `v2.4.1` | [v2.4.1-settings-check-for-updates.md](./v2.4.1-settings-check-for-updates.md) |
 | **v2.4.0** | 2026-12-22 | Interactive Verify Offline Modal, In-App Version Badge & Standalone `Update-Switchbox.bat` | `v2.4.0` | [v2.4.0-verify-offline-version-and-updater.md](./v2.4.0-verify-offline-version-and-updater.md) |
 | **v2.3.1** | 2026-12-21 | Fix `SecureClipboard` Win32 HWND Ownership & Post-Copy `CF_UNICODETEXT` Verification | `v2.3.1` | [v2.3.1-clipboard-hwnd-ownership-fix.md](./v2.3.1-clipboard-hwnd-ownership-fix.md) |
 | **v2.3.0** | 2026-12-21 | Per-Account Battle.net Passkey (Windows Hello) Auto-Click Support | `v2.3.0` | [v2.3.0-bnet-passkey-support.md](./v2.3.0-bnet-passkey-support.md) |

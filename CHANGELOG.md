@@ -12,6 +12,18 @@ This project follows [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PA
 
 ---
 
+## [2.4.1] — 2026-12-22
+
+**Patch log:** [`docs/patches/v2.4.1-settings-check-for-updates.md`](./docs/patches/v2.4.1-settings-check-for-updates.md) · **Git tag:** `v2.4.1`
+
+### Added
+- **In-Settings `Check for updates` Button:** Added an **UPDATES** section inside Settings displaying the current Switchbox version and a 1-click `Check for updates` button that launches the separate, SHA-256-verified `Update-Switchbox.bat` script — keeping `Switchbox.exe` itself 100% zero-network.
+
+### Verification
+- `.\scripts\build-release.ps1`: **`23/23` PASS**, `0` warnings, `0` network references.
+
+---
+
 ## [2.4.0] — 2026-12-22
 
 **Patch log:** [`docs/patches/v2.4.0-verify-offline-version-and-updater.md`](./docs/patches/v2.4.0-verify-offline-version-and-updater.md) · **Git tag:** `v2.4.0`

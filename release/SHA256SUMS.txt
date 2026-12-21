@@ -1,2 +1,2 @@
-ba1b11ae8dbaeb2df86d167b36d65362ebafdeff7913ad0b5b7951ef26cf69ee  Switchbox.exe
-3e8ccef5c3d5c01e86cbfec39c79641dce23c58f607c5ea7088c24cf84b61f83  Switchbox-v2.4.0-win-x64-portable.zip
+b3a7c0dc68122712edbd5f2a620e72f0a7d8911f2a8f2d32b7c680bc10d41bc9  Switchbox.exe
+fe7a8b3c09e503a0cef5af19019efef8a3d65e429db15e221471e7fda2d9d7e0  Switchbox-v2.4.1-win-x64-portable.zip
