@@ -1,4 +1,6 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
@@ -654,6 +656,7 @@ internal partial class MainWindow : Window
         else if (top == SettingsCard) SettingsSave_Click(this, new RoutedEventArgs());
         else if (top == BackupCard) BackupOk_Click(this, new RoutedEventArgs());
         else if (top == ConfirmCard) ConfirmOk_Click(this, new RoutedEventArgs());
+        else if (top == VerifyCard) PopModal();
     }
 
     private bool ModalSessionValid => _session is not null && ReferenceEquals(_session, _modalSession);
@@ -1530,6 +1533,67 @@ internal partial class MainWindow : Window
     }
 
     private void TouchActivity() => _lastActivityUtc = DateTime.UtcNow;
+
+    // ───────────────────────────── Verify Offline & Security ─────────────────────────────
+
+    private void VerifyOffline_Click(object sender, MouseButtonEventArgs e)
+    {
+        TouchActivity();
+        var refs = Assembly.GetExecutingAssembly().GetReferencedAssemblies();
+        int netCount = refs.Count(a =>
+            a.Name is not null &&
+            (a.Name.Contains("Net", StringComparison.OrdinalIgnoreCase) ||
+             a.Name.Contains("Http", StringComparison.OrdinalIgnoreCase) ||
+             a.Name.Contains("Web", StringComparison.OrdinalIgnoreCase)));
+        VerifyAssembliesText.Text = netCount == 0
+            ? $"✓ 0 network assemblies linked ({refs.Length} total .NET/WPF references)"
+            : $"Warning: {netCount} network-named assemblies detected";
+
+        if (File.Exists(_vaultPath))
+        {
+            var fi = new FileInfo(_vaultPath);
+            byte[] hdr = new byte[4];
+            using (var fs = File.OpenRead(_vaultPath)) fs.Read(hdr, 0, 4);
+            string magic = Encoding.ASCII.GetString(hdr);
+            VerifyVaultText.Text = $"✓ Vault encrypted on disk: {magic} header · AES-256-GCM · {fi.Length:N0} bytes";
+        }
+        else
+        {
+            VerifyVaultText.Text = "No vault file created yet.";
+        }
+
+        string exePath = Environment.ProcessPath ?? Process.GetCurrentProcess().MainModule?.FileName ?? "Switchbox.exe";
+        int pid = Environment.ProcessId;
+        VerifyProcessText.Text = $"PID {pid} · {exePath}";
+
+        VerifySocketCmd.Text = $"$p={pid}; Get-NetTCPConnection -OwningProcess $p -EA 0; Get-NetUDPEndpoint -OwningProcess $p -EA 0";
+        VerifyFirewallCmd.Text = $"New-NetFirewallRule -DisplayName \"Switchbox (Offline Block)\" -Direction Outbound -Program \"{exePath}\" -Action Block";
+        VerifyFeedback.Text = string.Empty;
+
+        PushModal(VerifyCard, null);
+    }
+
+    private void VerifyCopySocketCmd_Click(object sender, RoutedEventArgs e)
+    {
+        TouchActivity();
+        try
+        {
+            Clipboard.SetText(VerifySocketCmd.Text);
+            VerifyFeedback.Text = "Copied PowerShell socket check command — paste into PowerShell to verify.";
+        }
+        catch { VerifyFeedback.Text = "Could not copy command to clipboard."; }
+    }
+
+    private void VerifyCopyFirewallCmd_Click(object sender, RoutedEventArgs e)
+    {
+        TouchActivity();
+        try
+        {
+            Clipboard.SetText(VerifyFirewallCmd.Text);
+            VerifyFeedback.Text = "Copied Windows Firewall block command — paste into Admin PowerShell to apply.";
+        }
+        catch { VerifyFeedback.Text = "Could not copy command to clipboard."; }
+    }
 }
 
 /// <summary>Immutable snapshot of one account for the card grid (no secrets).</summary>

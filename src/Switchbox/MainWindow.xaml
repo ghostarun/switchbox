@@ -307,10 +307,11 @@
                         </StackPanel>
                     </StackPanel>
 
-                    <!-- Live preflight status -->
+                    <!-- Live preflight status (clickable to verify offline integrity) -->
                     <Border x:Name="PreflightPill" DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="0,18,0,0" CornerRadius="12"
                             Padding="10,4,12,5" BorderThickness="1" Background="{StaticResource SafeSoftBrush}" BorderBrush="{StaticResource SafeLineBrush}"
-                            ToolTip="Live game guard: Safe Switch is blocked while Overwatch, VALORANT or League is running.">
+                            Cursor="Hand" MouseLeftButtonUp="VerifyOffline_Click"
+                            ToolTip="Click to verify offline &amp; encryption integrity (Firewall block + PowerShell socket check).">
                         <StackPanel Orientation="Horizontal">
                             <Ellipse x:Name="PreflightDot" Width="7" Height="7" Fill="{StaticResource SafeBrush}" VerticalAlignment="Center">
                                 <Ellipse.Effect>
@@ -846,6 +847,67 @@
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,14">
                             <Button Style="{StaticResource Btn.Ghost}" Content="Cancel" MinWidth="84" Click="ModalCancel_Click"/>
                             <Button x:Name="ConfirmOkBtn" Style="{StaticResource Btn.Primary}" Margin="8,0,0,0" MinWidth="112" Click="ConfirmOk_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Verify Offline & Security -->
+            <Grid x:Name="VerifyCard" Width="540" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+                <Border Style="{StaticResource ShadowLayer}" CornerRadius="14"/>
+                <Border Style="{StaticResource ModalCard}">
+                    <StackPanel>
+                        <DockPanel Margin="24,20,16,4">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource Btn.Icon}" local:Ui.Icon="&#xE711;" VerticalAlignment="Top"
+                                    ToolTip="Close (Esc)" Click="ModalCancel_Click"/>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource T.Title}" Text="Verify Offline &amp; Encryption"/>
+                                <TextBlock Style="{StaticResource T.Caption}" Margin="0,3,0,0"
+                                           Text="Don't take our word for it — verify Switchbox yourself on Windows."/>
+                            </StackPanel>
+                        </DockPanel>
+
+                        <StackPanel Margin="24,14,24,0">
+                            <Border Background="{StaticResource SafeSoftBrush}" BorderBrush="{StaticResource SafeLineBrush}" BorderThickness="1"
+                                    CornerRadius="10" Padding="14,12">
+                                <StackPanel>
+                                    <TextBlock x:Name="VerifyAssembliesText" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource SafeBrush}"/>
+                                    <TextBlock x:Name="VerifyVaultText" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="VerifyProcessText" FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                               Foreground="{StaticResource TextMutedBrush}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock Text="LIVE SOCKET CHECK (POWERSHELL)" Style="{StaticResource T.Overline}" Margin="1,18,0,6"/>
+                            <TextBlock Style="{StaticResource T.Caption}" Text="Run in PowerShell while Switchbox is open. Empty output = 0 TCP and 0 UDP connections."/>
+                            <Border Background="{StaticResource InsetBrush}" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="1"
+                                    CornerRadius="9" Padding="12,9" Margin="0,8,0,0">
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Copy" Padding="10,4" MinHeight="26" FontSize="11.5"
+                                            Margin="10,0,0,0" VerticalAlignment="Center" Click="VerifyCopySocketCmd_Click"/>
+                                    <TextBlock x:Name="VerifySocketCmd" FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                               Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                </DockPanel>
+                            </Border>
+
+                            <TextBlock Text="WINDOWS FIREWALL OUTBOUND BLOCK (OPTIONAL)" Style="{StaticResource T.Overline}" Margin="1,18,0,6"/>
+                            <TextBlock Style="{StaticResource T.Caption}" Text="Run in Admin PowerShell to block Switchbox at the OS firewall level — everything keeps working."/>
+                            <Border Background="{StaticResource InsetBrush}" BorderBrush="{StaticResource HairlineBrush}" BorderThickness="1"
+                                    CornerRadius="9" Padding="12,9" Margin="0,8,0,0">
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Copy" Padding="10,4" MinHeight="26" FontSize="11.5"
+                                            Margin="10,0,0,0" VerticalAlignment="Center" Click="VerifyCopyFirewallCmd_Click"/>
+                                    <TextBlock x:Name="VerifyFirewallCmd" FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                               Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                </DockPanel>
+                            </Border>
+
+                            <TextBlock x:Name="VerifyFeedback" FontSize="11.5" Foreground="{StaticResource SafeBrush}" Margin="2,10,0,0" MinHeight="16"/>
+                        </StackPanel>
+
+                        <Border Style="{StaticResource Hairline}" Margin="0,12,0,0"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,14">
+                            <Button Style="{StaticResource Btn.Primary}" Content="Done" MinWidth="96" Click="ModalCancel_Click"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>
